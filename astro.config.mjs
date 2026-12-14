@@ -2,8 +2,8 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 
 export default defineConfig({
-  // TODO: 本番ドメインが決まったら差し替え
-  site: 'https://www.example.com',
+  // 独自ドメインを取得したらここを差し替え
+  site: 'https://homepege.vercel.app',
   // React は lucide-react のアイコンを HTML に書き出すためだけに使用（client: 指定なし＝ブラウザにJSは送らない）
   integrations: [react()],
   vite: {
