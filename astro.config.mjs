@@ -3,7 +3,7 @@ import react from '@astrojs/react';
 
 export default defineConfig({
   // 独自ドメインを取得したらここを差し替え
-  site: 'https://homepege.vercel.app',
+  site: 'https://lekasgroup.vercel.app',
   // React は lucide-react のアイコンを HTML に書き出すためだけに使用（client: 指定なし＝ブラウザにJSは送らない）
   integrations: [react()],
   vite: {
