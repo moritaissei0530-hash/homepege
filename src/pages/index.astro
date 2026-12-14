@@ -1,0 +1,415 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { company, news } from '../data/site';
+import { services } from '../data/services';
+import ServiceVisual from '../components/ServiceVisual';
+
+const reasons = [
+  {
+    title: '現場の規模・業務内容に合わせた「過不足のない」機器選定',
+    text: 'オーバースペックな高額機器を押し売りすることは一切ありません。社員数、拠点の広さ、現在お使いのネットワーク環境を丁寧にヒアリングし、UTM（統合脅威管理）やセキュリティスイッチ、複合機などから、御社の事業規模と予算に本当に見合う機器だけをご提案します。',
+  },
+  {
+    title: '導入から初期設定・社内ネットワーク構築までワンストップ対応',
+    text: '機器を納品して終わりではありません。ルーターやUTMの初期設定、既存回線との切り替え作業、社内PC・複合機との接続設定まで、現場の業務を止めない段取りで一貫してサポートいたします。専任の情報システム担当者がいない企業様も安心してお任せください。',
+  },
+  {
+    title: '導入後のトラブル対応や運用見直しも迅速サポート',
+    text: '「ネットが急に遅くなった」「新しい社員のPCを繋ぎたい」「セキュリティの警告が出た」といった導入後の疑問やトラブルにもスピーディに対応します。事業拡大に伴う人員増や拠点追加の際も、機器の増設からネットワークの再設計まで継続的に伴走します。',
+  },
+];
+
+const faqs = [
+  {
+    q: '社内にパソコンやネットワークに詳しい担当者がいなくても大丈夫ですか？',
+    a: 'はい、まったく問題ございません。現状の配線や契約内容の確認から、機器の選定、設置・初期設定まで弊社がすべてサポートいたします。専門用語を使わず分かりやすくご説明いたしますので、総務ご担当者様や経営者様お一人でも安心してお任せください。',
+  },
+  {
+    q: '見積もりや相談だけでも対応してもらえますか？',
+    a: 'もちろん無料でご相談・お見積もりを承っております。「今の契約料金が適正か知りたい」「他社から提案されている機器が本当に必要か見てほしい」といったセカンドオピニオンとしてのご相談も歓迎しております。無理な営業はいたしませんのでお気軽にお問い合わせください。',
+  },
+  {
+    q: '導入時の工事や設定で、業務が止まる時間はありますか？',
+    a: 'ネットワークの切り替え作業時に数分〜数十分ほど通信が途切れる場合がございますが、業務への影響を最小限に抑えるため、事前にお打ち合わせのうえ昼休みや営業時間外・休日など、ご都合の良い時間帯に合わせて作業スケジュールを組ませていただきます。',
+  },
+  {
+    q: '今使っている複合機やルーターと組み合わせて導入できますか？',
+    a: 'はい、既存の機器やインターネット回線を活かしたまま、UTMやセキュリティスイッチのみを追加導入することが可能です。現在の機器の型番や利用状況を確認し、相性や通信速度に問題が出ないよう最適な構成をご提案します。',
+  },
+  {
+    q: '導入後の故障や不具合があった場合のサポートはどうなっていますか？',
+    a: '機器のメーカー保守・保証と連携し、トラブル発生時は弊社窓口にて迅速に状況を確認・対応いたします。設定変更や操作方法のご質問にも随時対応しておりますので、導入後も安心してご利用いただけます。',
+  },
+];
+
+const flow = [
+  {
+    step: '01',
+    title: 'お問い合わせ・無料相談',
+    text: 'まずはWebフォームまたはお電話よりお気軽にご連絡ください。「セキュリティ対策を強化したい」「今のOA機器のコストを見直したい」といった大まかなご相談でも問題ありません。担当者より原則1営業日以内にご連絡し、現状のお悩みやご希望を伺います。',
+  },
+  {
+    step: '02',
+    title: '現地調査・ヒアリング',
+    text: '必要に応じて貴社オフィスへお伺いし（オンライン面談も対応可能）、現在のインターネット回線、ルーター・複合機の型番、社内レイアウトや配線状況を確認いたします。社員数や今後の増員予定も踏まえ、現状の課題とリスクを整理します。',
+  },
+  {
+    step: '03',
+    title: '最適プランのご提案・お見積り',
+    text: 'ヒアリング内容をもとに、貴社の規模とご予算に過不足のない機器構成とお見積りをご提示します。専門用語を使わず、導入による費用対効果やセキュリティ向上のポイントを分かりやすくご説明しますので、ご納得いただいたうえでご契約いただけます。',
+  },
+  {
+    step: '04',
+    title: '機器の事前設定・導入工事',
+    text: '納品前に弊社にてUTMやセキュリティスイッチ等の初期設定を済ませたうえで現地へお伺いします。既存回線との切り替えや社内PC・複合機との接続設定も、昼休みや営業時間外など貴社の業務に支障が出ない時間帯を調整してスピーディに実施します。',
+  },
+  {
+    step: '05',
+    title: '運用開始・アフターサポート',
+    text: '導入完了後、基本的な確認方法やトラブル時の連絡窓口をご案内して運用スタートとなります。稼働後のネットワーク不具合、設定変更、人員増に伴う端末追加なども、窓口一本で迅速にサポートいたします。',
+  },
+];
+---
+<BaseLayout>
+  <!-- ===== KV ===== -->
+  <section class="kv">
+    <div class="kv__bg" aria-hidden="true"></div>
+    <div class="kv__body">
+      <h1 class="kv__catch">
+        <span>オフィスの「使いやすさ」と</span><br />
+        <span>「安全」を、ひとつの窓口で。</span>
+      </h1>
+      <p class="kv__sub">法人向けOA機器・ネットワークセキュリティ機器の販売・導入支援</p>
+      <a href="/contact/" class="btn kv__btn">無料見積・相談はこちら</a>
+    </div>
+  </section>
+
+  <!-- ===== 事業内容 ===== -->
+  <section class="section" id="business">
+    <div class="inner">
+      <SectionTitle ja="事業内容" en="Business" />
+      <div class="card-grid card-grid--3">
+        {services.map((s) => (
+          <article class="service fade">
+            <ServiceVisual id={s.id} alt={s.title} />
+            <p class="service__no font-en">{s.no}</p>
+            <h3 class="service__title">{s.title}</h3>
+            <p class="service__catch">{s.catch}</p>
+            <div class="service__merits">
+              <p class="service__merits-head">主な導入メリット</p>
+              <ul>{s.merits.map((m) => <li>{m.title}</li>)}</ul>
+            </div>
+            <a href={`/business/#${s.id}`} class="service__more">詳しく見る</a>
+          </article>
+        ))}
+      </div>
+      <div class="center business__all">
+        <a href="/business/" class="btn">事業内容をもっと見る</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 中盤CV帯（DESIGN_SPEC §4-3 の改善提案） ===== -->
+  <section class="cv-band">
+    <div class="inner cv-band__inner">
+      <p class="cv-band__text">
+        <strong>「今の構成で大丈夫？」</strong>という段階からご相談いただけます。<br />
+        お見積り・現地調査は無料です。
+      </p>
+      <a href="/contact/" class="btn btn--white">無料で相談する</a>
+    </div>
+  </section>
+
+  <!-- ===== 選ばれる理由 ===== -->
+  <section class="section bg-gray" id="reason">
+    <div class="inner">
+      <SectionTitle
+        catch="現場の業務を止めない、無駄なコストをかけない。"
+        ja="LEKASが選ばれる3つの理由"
+        en="Reason"
+      />
+      <ol class="reason">
+        {reasons.map((r, i) => (
+          <li class="reason__item fade">
+            <div class="ph reason__img">IMAGE</div>
+            <div class="reason__body">
+              <p class="reason__no font-en">Reason {String(i + 1).padStart(2, '0')}</p>
+              <h3 class="reason__title"><span class="marker">{r.title}</span></h3>
+              <p>{r.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 導入の流れ ===== -->
+  <section class="section" id="flow">
+    <div class="inner">
+      <SectionTitle catch="ご相談から最短スピード導入まで、" ja="安心の5ステップ" en="Flow" />
+      <ol class="flow">
+        {flow.map((f) => (
+          <li class="flow__item fade">
+            <p class="flow__step font-en">
+              <span class="flow__step-label">STEP </span><span class="flow__step-num">{f.step}</span>
+            </p>
+            <div class="flow__card">
+              <h3 class="flow__title">{f.title}</h3>
+              <p class="flow__text">{f.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="center flow__cta">
+        <a href="/contact/" class="btn">STEP 01 無料相談はこちら</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== よくある質問（<details> による開閉式。JavaScript不要） ===== -->
+  <section class="section bg-gray" id="faq">
+    <div class="inner">
+      <SectionTitle ja="よくある質問" en="FAQ" />
+      <div class="faq">
+        {faqs.map((f, i) => (
+          <details class="faq__item" open={i === 0}>
+            <summary class="faq__q"><span class="faq__mark font-en">Q</span><span>{f.q}</span></summary>
+            <div class="faq__a"><span class="faq__mark font-en">A</span><p>{f.a}</p></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== お知らせ ===== -->
+  <section class="section" id="news">
+    <div class="inner">
+      <SectionTitle ja="お知らせ" en="News" />
+      <ul class="news">
+        {news.map((n) => (
+          <li class="news__item">
+            <time class="news__date font-en">{n.date}</time>
+            <span class="news__cat">{n.category}</span>
+            <span class="news__title">{n.title}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 会社情報 ===== -->
+  <section class="company-band">
+    <div class="inner company-band__inner">
+      <div>
+        <SectionTitle ja="会社情報" en="Company" center={false} white />
+        <div class="company-band__btns">
+          <a href="/company/#message" class="btn btn--white">代表メッセージ</a>
+          <a href="/company/" class="btn">会社概要を見る</a>
+        </div>
+      </div>
+      <dl class="company-band__list">
+        <div><dt>会社名</dt><dd>{company.name}</dd></div>
+        <div><dt>設立</dt><dd>{company.established}</dd></div>
+        <div><dt>所在地</dt><dd>{company.address}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <ContactSection />
+</BaseLayout>
+
+<style>
+  /* ---------- KV ---------- */
+  .kv {
+    position: relative; overflow: hidden;
+    height: min(720px, calc(100vh - var(--header-h)));
+    min-height: 480px;
+    display: flex; align-items: center;
+  }
+  .kv__bg {
+    position: absolute; inset: 0;
+    /* TODO: メイン写真ができたら url() を追加 */
+    background:
+      linear-gradient(90deg, rgba(20, 28, 48, .55), rgba(20, 28, 48, .15)),
+      linear-gradient(135deg, #3b5487, #1a2440);
+    animation: kvZoom 10s ease-out forwards;
+  }
+  @keyframes kvZoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+  .kv__body { position: relative; padding-left: 5%; }
+  .kv__catch { font-size: 5.6rem; font-weight: 700; line-height: 1.3; margin-bottom: 24px; }
+  .kv__catch span {
+    display: inline-block; padding: 0 .3em; margin-bottom: .15em;
+    background: rgba(255, 255, 255, .85);
+  }
+  .kv__sub { color: #fff; font-size: 2.2rem; font-weight: 700; margin-bottom: 36px; }
+  .kv__btn { width: 370px; height: 66px; }
+  @media (max-width: 1024px) {
+    .kv__catch { font-size: min(40px, 4.4vw); }
+    .kv__sub { font-size: min(20px, 2.2vw); }
+  }
+  @media (max-width: 767px) {
+    .kv { min-height: 420px; height: 70vh; }
+    .kv__catch { font-size: min(32px, 6.2vw); }
+    .kv__sub { font-size: min(18px, 3.7vw); }
+    .kv__btn { width: 280px; height: 52px; }
+  }
+
+  /* ---------- 事業内容 ---------- */
+  .service { display: flex; flex-direction: column; }
+  .service__no { margin: 20px 0 0; font-size: 3.2rem; color: var(--color-primary); line-height: 1; }
+  .service__title { font-size: 2rem; line-height: 1.6; margin: 10px 0 14px; }
+  .service__catch { font-size: 1.5rem; line-height: 1.9; margin-bottom: 20px; }
+  .service__merits { margin-top: auto; padding: 18px 20px; background: var(--color-bg-light); }
+  .service__merits-head { margin: 0 0 8px; font-size: 1.3rem; font-weight: 700; color: var(--color-primary); line-height: 1.5; }
+  .service__merits li { position: relative; padding-left: 1.6em; font-size: 1.4rem; line-height: 1.7; }
+  .service__merits li + li { margin-top: 6px; }
+  .service__merits li::before {
+    content: ""; position: absolute; left: .2em; top: .45em;
+    width: .45em; height: .8em; border-right: 2px solid var(--color-primary); border-bottom: 2px solid var(--color-primary);
+    transform: rotate(45deg);
+  }
+  .service__more {
+    align-self: flex-end; position: relative; margin-top: 16px; padding-right: 22px;
+    font-weight: 700; font-size: 1.4rem; color: var(--color-primary);
+  }
+  .service__more::after {
+    content: ""; position: absolute; right: 4px; top: 50%; width: 7px; height: 7px;
+    border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: translateY(-50%) rotate(45deg);
+  }
+  .service__more:hover { opacity: .7; }
+  .business__all { margin-top: 60px; }
+
+  /* ---------- CV帯 ---------- */
+  .cv-band { background: var(--color-primary); color: #fff; padding: 50px 0; }
+  .cv-band__inner { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+  .cv-band__text { margin: 0; font-size: 1.8rem; line-height: 1.8; }
+  .cv-band__text strong { font-size: 2.2rem; }
+  @media (max-width: 767px) {
+    .cv-band__inner { flex-direction: column; text-align: center; }
+    .cv-band__text { font-size: 1.5rem; }
+    .cv-band__text strong { font-size: 1.8rem; }
+  }
+
+  /* ---------- 選ばれる理由（左右交互） ---------- */
+  .reason { margin: 0; padding: 0; list-style: none; display: grid; gap: 80px; }
+  .reason__item { display: flex; align-items: center; gap: 6%; }
+  .reason__item:nth-child(even) { flex-direction: row-reverse; }
+  .reason__img { flex: 0 0 47%; }
+  .reason__no { margin: 0 0 8px; color: var(--color-primary); font-size: 1.8rem; }
+  .reason__title { font-size: 2.6rem; line-height: 1.6; margin-bottom: 24px; }
+  @media (max-width: 767px) {
+    .reason { gap: 50px; }
+    .reason__item, .reason__item:nth-child(even) { flex-direction: column; gap: 24px; }
+    .reason__img { flex: none; width: 100%; }
+    .reason__title { font-size: 2rem; }
+  }
+
+  /* ---------- 導入の流れ ---------- */
+  /* 縦型タイムライン：左に丸いSTEP番号、点線でつなぎ、右にカード */
+  .flow { --step-size: 104px; max-width: 960px; margin: 0 auto; padding: 0; list-style: none; }
+  .flow__item {
+    position: relative;
+    display: grid; grid-template-columns: var(--step-size) 1fr; gap: 0 40px; align-items: start;
+    padding-bottom: 36px;
+  }
+  .flow__item:last-child { padding-bottom: 0; }
+  .flow__item:not(:last-child)::before {
+    content: ""; position: absolute; left: calc(var(--step-size) / 2 - 1px);
+    top: var(--step-size); bottom: 0; width: 2px;
+    background: repeating-linear-gradient(to bottom, var(--color-primary) 0 6px, transparent 6px 12px);
+  }
+  .flow__step {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    width: var(--step-size); height: var(--step-size); margin: 0; border-radius: 50%;
+    background: var(--color-primary); color: #fff; line-height: 1;
+    box-shadow: 0 0 0 6px rgba(230, 0, 18, .12);
+  }
+  .flow__step-label { font-size: 1.3rem; letter-spacing: .12em; }
+  .flow__step-num { font-size: 3.8rem; margin-top: 4px; }
+  .flow__item:last-child .flow__step { background: var(--color-text); box-shadow: 0 0 0 6px rgba(34, 34, 34, .1); }
+  .flow__card {
+    position: relative; padding: 28px 34px;
+    background: var(--color-bg-light); border-left: 4px solid var(--color-primary);
+  }
+  .flow__card::before {
+    content: ""; position: absolute; left: -18px; top: calc(var(--step-size) / 2 - 10px);
+    border: 10px solid transparent; border-right: 10px solid var(--color-primary); border-left: 0;
+  }
+  .flow__title { font-size: 2.2rem; line-height: 1.5; margin-bottom: 12px; }
+  .flow__text { margin: 0; font-size: 1.5rem; line-height: 1.9; }
+  .flow__cta { margin-top: 60px; }
+  .flow__cta .btn { width: auto; min-width: 325px; }
+  @media (max-width: 767px) {
+    .flow { --step-size: 64px; }
+    .flow__item { gap: 0 16px; padding-bottom: 24px; }
+    .flow__step-label { font-size: 1rem; }
+    .flow__step-num { font-size: 2.4rem; margin-top: 2px; }
+    .flow__card { padding: 18px 18px; }
+    .flow__card::before { left: -14px; top: calc(var(--step-size) / 2 - 8px); border-width: 8px; border-right-width: 10px; border-left: 0; }
+    .flow__title { font-size: 1.7rem; margin-bottom: 8px; }
+    .flow__text { font-size: 1.4rem; }
+    .flow__cta .btn { min-width: 0; width: 100%; }
+  }
+
+  /* ---------- よくある質問 ---------- */
+  .faq { max-width: 900px; margin: 0 auto; display: grid; gap: 16px; }
+  .faq__item { background: #fff; }
+  .faq__q {
+    position: relative; display: flex; align-items: center; gap: 16px;
+    padding: 22px 60px 22px 24px; font-weight: 700; font-size: 1.7rem; cursor: pointer; list-style: none;
+  }
+  .faq__q::-webkit-details-marker { display: none; }
+  .faq__q::before, .faq__q::after {
+    content: ""; position: absolute; right: 26px; top: 50%;
+    width: 16px; height: 2px; background: var(--color-primary); transition: transform .3s;
+  }
+  .faq__q::after { transform: rotate(90deg); }
+  .faq__item[open] .faq__q::after { transform: rotate(0); }
+  .faq__q:hover { color: var(--color-primary); }
+  .faq__q:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
+  .faq__a { display: flex; gap: 16px; padding: 0 24px 24px; }
+  .faq__a p { margin: 0; padding-top: 22px; border-top: 1px solid var(--color-border); flex: 1; }
+  .faq__mark {
+    flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+    background: var(--color-primary); color: #fff; font-size: 1.8rem;
+  }
+  .faq__a .faq__mark { background: var(--color-text); margin-top: 16px; }
+  @media (max-width: 767px) {
+    .faq__q { font-size: 1.5rem; padding: 16px 48px 16px 14px; gap: 12px; }
+    .faq__q::before, .faq__q::after { right: 16px; }
+    .faq__a { padding: 0 14px 18px; gap: 12px; }
+    .faq__mark { width: 32px; height: 32px; font-size: 1.5rem; }
+  }
+
+  /* ---------- お知らせ ---------- */
+  .news { max-width: 900px; margin: 0 auto; background: #fff; padding: 10px 40px; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+  .news__item { display: flex; align-items: center; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--color-border); }
+  .news__item:last-child { border-bottom: 0; }
+  .news__date { color: var(--color-text-sub); font-weight: 500; flex: none; }
+  .news__cat { flex: none; min-width: 110px; padding: 2px 10px; background: var(--color-text); color: #fff; font-size: 1.3rem; text-align: center; }
+  .news__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  @media (max-width: 767px) {
+    .news { padding: 0 20px; }
+    .news__item { flex-wrap: wrap; gap: 6px 12px; }
+    .news__title { flex-basis: 100%; white-space: normal; }
+  }
+
+  /* ---------- 会社情報帯 ---------- */
+  .company-band {
+    padding: 100px 0; color: #fff;
+    /* TODO: 背景写真ができたら url() を追加 */
+    background: linear-gradient(120deg, #2b2f38, #14171d);
+  }
+  .company-band__inner { display: flex; justify-content: space-between; align-items: center; gap: 40px; }
+  .company-band__btns { display: flex; flex-direction: column; gap: 16px; }
+  .company-band__list { margin: 0; flex: 0 0 50%; }
+  .company-band__list div { display: flex; padding: 18px 0; border-bottom: 1px solid rgba(255, 255, 255, .3); }
+  .company-band__list dt { flex: 0 0 100px; font-weight: 700; }
+  .company-band__list dd { margin: 0; }
+  @media (max-width: 767px) {
+    .company-band { padding: 60px 0; }
+    .company-band__inner { flex-direction: column; align-items: stretch; }
+  }
+</style>

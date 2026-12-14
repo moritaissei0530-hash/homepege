@@ -1,0 +1,17 @@
+---
+interface Props {
+  ja: string;
+  en: string;
+  center?: boolean;
+  white?: boolean;
+  tag?: 'h1' | 'h2';
+  /** 見出しの上に添えるキャッチ（見出しの一部として読み上げられます） */
+  catch?: string;
+}
+const { ja, en, center = true, white = false, tag: Tag = 'h2', catch: catchText } = Astro.props;
+---
+<Tag class:list={['sec-title', { center, 'sec-title--white': white }]}>
+  {catchText && <span class="sec-title__catch">{catchText}</span>}
+  <span class="sec-title__ja">{ja}</span>
+  <span class="sec-title__en" lang="en">{en}</span>
+</Tag>

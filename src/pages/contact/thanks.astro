@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionTitle from '../../components/SectionTitle.astro';
+import { company } from '../../data/site';
+---
+<BaseLayout title="送信完了">
+  <section class="section">
+    <div class="inner center">
+      <SectionTitle tag="h1" ja="送信が完了しました" en="Thank you" />
+      <p>
+        お問い合わせいただき、ありがとうございます。<br />
+        内容を確認のうえ、担当者より原則1営業日以内にご連絡いたします。
+      </p>
+      <p class="note">
+        数日たっても連絡がない場合は、お手数ですがお電話（{company.tel}）でお問い合わせください。
+      </p>
+      <a href="/" class="btn">トップページへ戻る</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .note { font-size: 1.4rem; color: #666; margin-bottom: 40px; }
+</style>

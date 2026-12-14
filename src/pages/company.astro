@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { company } from '../data/site';
+
+const rows = [
+  ['会社名', company.name],
+  ['英文社名', company.nameEn],
+  ['設立', company.established],
+  ['代表者', `${company.representativeTitle}　${company.representative}`],
+  ['資本金', company.capital],
+  ['所在地', `${company.postalCode}\n${company.address}`],
+  ['電話番号', company.tel],
+  ['FAX', company.fax],
+  ['メール', company.email],
+  ['事業内容', company.businessItems.join('\n')],
+].filter(([, v]) => v); // 空欄の項目は表示しない
+
+const messageBody = [
+  '近年、ランサムウェアや不正アクセスといったサイバー攻撃は、大企業だけでなく中小企業にも容赦なく迫っています。しかし、「何から対策すればいいかわからない」「IT担当者がおらず、言われるがまま高い契約をしてしまいそう」と悩まれる経営者様・ご担当者様が少なくありません。',
+  '株式会社LEKASは、そうした現場のリアルな不安を解消し、すべての企業様が安心して本業に集中できるオフィス環境をつくるために設立いたしました。',
+  '私たちが大切にしているのは、単なる「機器の販売」ではなく、お客様の現場に寄り添った誠実な提案と確実な施工・導入支援です。難しい専門用語を並べるのではなく、費用対効果とリスクを分かりやすくお伝えし、納得いただいたうえで最適な環境を構築いたします。',
+  'オフィスの通信環境やセキュリティ対策、OA機器の入れ替えでお困りの際は、ぜひお気軽に株式会社LEKASへご相談ください。',
+];
+---
+<BaseLayout title="会社情報">
+  <div class="page-head">
+    <SectionTitle tag="h1" ja="会社情報" en="Company" />
+  </div>
+
+  <section class="section" id="message">
+    <div class="inner message">
+      <SectionTitle ja="代表メッセージ" en="Message" />
+      <div class="message__body">
+        <div class="ph message__photo">PHOTO（代表者写真）</div>
+        <div class="message__text">
+          <h3 class="message__catch">確かなセキュリティと快適なオフィス環境で、<br class="pc-only" />中小企業の挑戦を支える。</h3>
+          {messageBody.map((p) => <p>{p}</p>)}
+          <p class="message__sign">
+            <span>{company.name}</span>
+            <span>{company.representativeTitle}</span>
+            <span class="message__name">{company.representative}</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-gray" id="outline">
+    <div class="inner">
+      <SectionTitle ja="会社概要" en="Outline" />
+      <table class="outline">
+        <tbody>
+          {rows.map(([k, v]) => (
+            <tr><th scope="row">{k}</th><td>{v}</td></tr>
+          ))}
+        </tbody>
+      </table>
+
+      <div class="map ph">MAP（Googleマップの埋め込みに差し替え）</div>
+    </div>
+  </section>
+
+  <ContactSection />
+</BaseLayout>
+
+<style>
+  .page-head { padding: 80px 0 1px; background: var(--color-bg-light); }
+  .page-head :global(.sec-title) { margin-bottom: 70px; }
+  .message__body { display: flex; gap: 6%; align-items: flex-start; }
+  .message__photo { flex: 0 0 34%; aspect-ratio: 3 / 4; }
+  .message__catch { font-size: 2.6rem; line-height: 1.6; margin-bottom: 30px; }
+  .message__sign { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 0 1em; margin-top: 40px; }
+  .message__name { font-size: 2.2rem; font-weight: 700; letter-spacing: .15em; }
+  .outline { width: 100%; max-width: 900px; margin: 0 auto 60px; border-collapse: collapse; background: #fff; }
+  .outline th, .outline td { padding: 22px 24px; border-bottom: 1px solid var(--color-border); text-align: left; vertical-align: top; }
+  .outline th { width: 200px; border-bottom-color: var(--color-primary); font-weight: 700; }
+  .outline td { white-space: pre-line; }
+  .map { max-width: 900px; margin: 0 auto; aspect-ratio: 16 / 7; }
+  @media (max-width: 767px) {
+    .pc-only { display: none; }
+    .message__body { flex-direction: column; gap: 30px; }
+    .message__photo { flex: none; width: 70%; margin: 0 auto; }
+    .message__catch { font-size: 2rem; }
+    .page-head { padding-top: 50px; }
+    .page-head :global(.sec-title) { margin-bottom: 40px; }
+    .outline th, .outline td { display: block; width: 100%; padding: 12px 4px; }
+    .outline th { padding-bottom: 0; border-bottom: 0; color: var(--color-primary); }
+    .map { aspect-ratio: 4 / 3; }
+  }
+</style>

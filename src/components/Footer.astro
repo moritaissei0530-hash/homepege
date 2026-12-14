@@ -1,0 +1,76 @@
+---
+import { company, nav, telHref } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="inner inner--wide footer__inner">
+    <div class="footer__info">
+      <a href="/" class="footer__logo font-en">LEKAS</a>
+      <p class="footer__name">{company.name}</p>
+      <address class="footer__address">
+        {company.postalCode}<br />{company.address}<br />
+        TEL：{company.tel}
+        {company.fax && <><br />FAX：{company.fax}</>}
+      </address>
+    </div>
+    <nav class="footer__nav" aria-label="フッターナビゲーション">
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        <li><a href="/contact/">お問い合わせ</a></li>
+        <li><a href="/privacy/">プライバシーポリシー</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="footer__copy font-en">&copy; {year} {company.nameEn} All Rights Reserved.</p>
+</footer>
+
+<!-- SP用 下部固定CVバー（DESIGN_SPEC §4-3 の改善提案） -->
+<div class="sp-bar">
+  <a href={telHref} class="sp-bar__tel">電話する</a>
+  <a href="/contact/" class="sp-bar__mail">無料見積・相談</a>
+</div>
+
+<a href="#" class="pagetop" aria-label="ページの先頭へ"></a>
+
+<style>
+  .footer { background: var(--color-bg-footer); padding-top: 100px; }
+  .footer__inner { display: flex; justify-content: space-between; gap: 40px; padding-bottom: 60px; }
+  .footer__logo { font-size: 3.2rem; letter-spacing: .12em; color: var(--color-primary); }
+  .footer__name { margin: .4em 0 .8em; font-weight: 700; }
+  .footer__address { font-style: normal; font-size: 1.4rem; line-height: 1.9; }
+  .footer__nav ul { display: grid; grid-template-columns: repeat(3, auto); gap: 14px 48px; font-size: 1.4rem; }
+  .footer__nav a:hover { color: var(--color-primary); }
+  .footer__copy {
+    margin: 0; padding: 20px 0; border-top: 1px solid #222;
+    text-align: center; font-size: 1.3rem; font-weight: 500;
+  }
+  .sp-bar { display: none; }
+  .pagetop {
+    position: fixed; right: 20px; bottom: 20px; z-index: 90;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--color-text);
+  }
+  .pagetop::before {
+    content: ""; position: absolute; left: 50%; top: 55%;
+    width: 12px; height: 12px; border-top: 2px solid #fff; border-left: 2px solid #fff;
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+  .pagetop:hover { opacity: .7; }
+
+  @media (max-width: 1024px) {
+    .footer { padding-top: 80px; }
+    .footer__inner { flex-direction: column; }
+  }
+  @media (max-width: 767px) {
+    .footer { padding-top: 60px; }
+    .footer__nav ul { grid-template-columns: repeat(2, 1fr); gap: 12px 20px; }
+    .sp-bar {
+      display: grid; grid-template-columns: 1fr 1fr;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 95; height: 60px;
+    }
+    .sp-bar a { display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.5rem; }
+    .sp-bar__tel { background: var(--color-text); color: #fff; }
+    .sp-bar__mail { background: var(--color-primary); color: #fff; }
+    .pagetop { bottom: 76px; right: 12px; width: 44px; height: 44px; }
+  }
+</style>

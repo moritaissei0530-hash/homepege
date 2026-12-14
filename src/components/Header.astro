@@ -1,0 +1,127 @@
+---
+import { company, nav, telHref } from '../data/site';
+---
+<header class="header">
+  <div class="header__inner">
+    <a href="/" class="header__logo" aria-label={`${company.name} トップへ`}>
+      <!-- TODO: ロゴ画像ができたら <img src="/logo.svg" alt="株式会社LEKAS"> に差し替え -->
+      <span class="header__logo-mark font-en">LEKAS</span>
+      <span class="header__logo-sub">{company.name}</span>
+    </a>
+
+    <nav class="gnav" id="gnav" aria-label="グローバルナビゲーション">
+      <ul class="gnav__list">
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+      <div class="gnav__sp-cta">
+        <a href={telHref} class="btn btn--outline">電話する {company.tel}</a>
+        <a href="/contact/" class="btn">無料見積・相談</a>
+      </div>
+    </nav>
+
+    <div class="header__cta">
+      <div class="header__tel">
+        <span class="header__tel-num font-en">{company.tel}</span>
+        <span class="header__tel-note">{company.hours}</span>
+      </div>
+      <a href="/contact/" class="header__contact">無料見積・<br />相談受付はこちら</a>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-controls="gnav" aria-expanded="false" aria-label="メニューを開く">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('hamburger');
+  const navEl = document.getElementById('gnav');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    btn.setAttribute('aria-label', open ? 'メニューを開く' : 'メニューを閉じる');
+    navEl?.classList.toggle('is-open', !open);
+    document.body.style.overflow = open ? '' : 'hidden';
+  });
+  navEl?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => {
+      btn?.setAttribute('aria-expanded', 'false');
+      navEl.classList.remove('is-open');
+      document.body.style.overflow = '';
+    })
+  );
+</script>
+
+<style>
+  .header {
+    position: fixed; inset: 0 0 auto; z-index: 100;
+    height: var(--header-h);
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .06);
+  }
+  .header__inner { display: flex; align-items: center; height: 100%; padding-left: 2%; }
+  .header__logo { display: flex; flex-direction: column; line-height: 1.1; margin-right: auto; }
+  .header__logo-mark { font-size: 2.8rem; letter-spacing: .12em; color: var(--color-primary); }
+  .header__logo-sub { font-size: 1.1rem; letter-spacing: .1em; }
+
+  .gnav__list { display: flex; gap: 2.4em; margin-right: 2.4em; font-size: 1.5rem; }
+  .gnav__list a { position: relative; padding: .4em 0; }
+  .gnav__list a::after {
+    content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px;
+    background: var(--color-primary); transform: scaleX(0); transition: transform .3s;
+  }
+  .gnav__list a:hover { color: var(--color-primary); }
+  .gnav__list a:hover::after { transform: scaleX(1); }
+  .gnav__sp-cta { display: none; }
+
+  .header__cta { display: flex; align-items: center; height: 100%; }
+  .header__tel { display: flex; flex-direction: column; align-items: flex-end; padding: 0 24px; line-height: 1.3; }
+  .header__tel-num { font-size: 2.4rem; letter-spacing: .04em; }
+  .header__tel-num::before {
+    content: "TEL"; font-size: 1.2rem; margin-right: .4em; color: var(--color-primary);
+  }
+  .header__tel-note { font-size: 1.1rem; color: #666; }
+  .header__contact {
+    display: flex; align-items: center; justify-content: center;
+    height: 100%; padding: 0 28px;
+    background: var(--color-primary); color: #fff;
+    font-weight: 700; font-size: 1.5rem; line-height: 1.4; text-align: center;
+  }
+  .header__contact:hover { background: var(--color-primary-dark); }
+
+  .hamburger { display: none; }
+
+  @media (max-width: 1240px) {
+    .gnav__list { gap: 1.4em; margin-right: 1.4em; font-size: 1.4rem; }
+    .header__tel { display: none; }
+  }
+
+  @media (max-width: 1024px) {
+    .header__cta { display: none; }
+    .hamburger {
+      display: flex; flex-direction: column; justify-content: center; gap: 6px;
+      width: var(--header-h); height: var(--header-h);
+      padding: 0 18px; border: 0; background: var(--color-primary); cursor: pointer;
+    }
+    .hamburger span { display: block; height: 2px; background: #fff; transition: transform .3s, opacity .3s; }
+    .hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    .gnav {
+      position: fixed; top: var(--header-h); left: 0; right: 0; bottom: 0;
+      background: #fff; padding: 30px 5% 60px; overflow-y: auto;
+      opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s;
+    }
+    .gnav.is-open { opacity: 1; visibility: visible; }
+    .gnav__list { flex-direction: column; gap: 0; margin: 0 0 30px; font-size: 1.6rem; }
+    .gnav__list a { display: block; padding: 1em 0; border-bottom: 1px solid var(--color-border); }
+    .gnav__list a::after { display: none; }
+    .gnav__sp-cta { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  }
+  @media (max-width: 767px) {
+    .header__logo-mark { font-size: 2.2rem; }
+    .header__logo-sub { font-size: 1rem; }
+    .hamburger { padding: 0 14px; }
+  }
+</style>
