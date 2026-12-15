@@ -6,7 +6,6 @@ import { company } from '../data/site';
 
 const rows = [
   ['会社名', company.name],
-  ['英文社名', company.nameEn],
   ['設立', company.established],
   ['代表者', `${company.representativeTitle}　${company.representative}`],
   ['資本金', company.capital],
@@ -16,6 +15,9 @@ const rows = [
   ['メール', company.email],
   ['事業内容', company.businessItems.join('\n')],
 ].filter(([, v]) => v); // 空欄の項目は表示しない
+
+const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(company.mapQuery)}&z=17&hl=ja&output=embed`;
+const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.mapQuery)}`;
 
 const messageBody = [
   '近年、ランサムウェアや不正アクセスといったサイバー攻撃は、大企業だけでなく中小企業にも容赦なく迫っています。しかし、「何から対策すればいいかわからない」「IT担当者がおらず、言われるがまま高い契約をしてしまいそう」と悩まれる経営者様・ご担当者様が少なくありません。',
@@ -33,7 +35,6 @@ const messageBody = [
     <div class="inner message">
       <SectionTitle ja="代表メッセージ" en="Message" />
       <div class="message__body">
-        <div class="ph message__photo">PHOTO（代表者写真）</div>
         <div class="message__text">
           <h3 class="message__catch">確かなセキュリティと快適なオフィス環境で、<br class="pc-only" />中小企業の挑戦を支える。</h3>
           {messageBody.map((p) => <p>{p}</p>)}
@@ -58,7 +59,16 @@ const messageBody = [
         </tbody>
       </table>
 
-      <div class="map ph">MAP（Googleマップの埋め込みに差し替え）</div>
+      <div class="map">
+        <iframe
+          src={mapSrc}
+          title={`${company.name} 所在地の地図`}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <p class="map__link"><a href={mapLink} target="_blank" rel="noopener">Googleマップで開く</a></p>
     </div>
   </section>
 
@@ -68,8 +78,7 @@ const messageBody = [
 <style>
   .page-head { padding: 80px 0 1px; background: var(--color-bg-light); }
   .page-head :global(.sec-title) { margin-bottom: 70px; }
-  .message__body { display: flex; gap: 6%; align-items: flex-start; }
-  .message__photo { flex: 0 0 34%; aspect-ratio: 3 / 4; }
+  .message__body { max-width: 820px; margin: 0 auto; }
   .message__catch { font-size: 2.6rem; line-height: 1.6; margin-bottom: 30px; }
   .message__sign { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 0 1em; margin-top: 40px; }
   .message__name { font-size: 2.2rem; font-weight: 700; letter-spacing: .15em; }
@@ -77,11 +86,12 @@ const messageBody = [
   .outline th, .outline td { padding: 22px 24px; border-bottom: 1px solid var(--color-border); text-align: left; vertical-align: top; }
   .outline th { width: 200px; border-bottom-color: var(--color-primary); font-weight: 700; }
   .outline td { white-space: pre-line; }
-  .map { max-width: 900px; margin: 0 auto; aspect-ratio: 16 / 7; }
+  .map { max-width: 900px; margin: 0 auto; aspect-ratio: 16 / 7; background: #e5e7eb; }
+  .map iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .map__link { max-width: 900px; margin: 12px auto 0; text-align: right; font-size: 1.4rem; }
+  .map__link a { color: var(--color-primary); text-decoration: underline; }
   @media (max-width: 767px) {
     .pc-only { display: none; }
-    .message__body { flex-direction: column; gap: 30px; }
-    .message__photo { flex: none; width: 70%; margin: 0 auto; }
     .message__catch { font-size: 2rem; }
     .page-head { padding-top: 50px; }
     .page-head :global(.sec-title) { margin-bottom: 40px; }

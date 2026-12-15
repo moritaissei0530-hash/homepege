@@ -6,16 +6,17 @@
  */
 export const company = {
   name: '株式会社LEKAS',
-  nameEn: 'LEKAS Inc.',
   established: '2026年9月10日',
 
-  postalCode: '〒104-0061', // 【仮】銀座の郵便番号は丁目で異なるため要確認
-  address: '東京都中央区銀座0丁目0番0号 ダミービル5F', // 【仮】番地・ビル名
-  representative: '山田 太郎', // 【仮】代表者名
+  postalCode: '〒104-0061',
+  address: '東京都中央区銀座1丁目12番4号 N&E BLD.6F',
+  /** Googleマップの検索用（ビル名を除いた住所） */
+  mapQuery: '東京都中央区銀座1丁目12-4',
+  representative: '森田 一世',
   representativeTitle: '代表取締役', // 【仮】役職
   tel: '03-0000-0000', // 【仮】電話番号
   fax: '03-0000-0001', // 【仮】FAX（不要なら空文字にすると非表示）
-  email: 'info@example.com', // 【仮】メールアドレス
+  email: 'info@lekas-group.com',
   hours: '平日 9:00〜18:00（土日祝休み）', // 【仮】受付時間
   capital: '', // 【仮】資本金（空文字なら非表示）
 
