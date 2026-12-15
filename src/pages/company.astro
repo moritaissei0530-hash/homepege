@@ -8,10 +8,8 @@ const rows = [
   ['会社名', company.name],
   ['設立', company.established],
   ['代表者', `${company.representativeTitle}　${company.representative}`],
-  ['資本金', company.capital],
   ['所在地', `${company.postalCode}\n${company.address}`],
   ['電話番号', company.tel],
-  ['FAX', company.fax],
   ['メール', company.email],
   ['事業内容', company.businessItems.join('\n')],
 ].filter(([, v]) => v); // 空欄の項目は表示しない

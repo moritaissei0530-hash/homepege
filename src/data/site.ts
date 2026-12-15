@@ -13,12 +13,10 @@ export const company = {
   /** Googleマップの検索用（ビル名を除いた住所） */
   mapQuery: '東京都中央区銀座1丁目12-4',
   representative: '森田 一世',
-  representativeTitle: '代表取締役', // 【仮】役職
+  representativeTitle: '代表取締役',
   tel: '03-0000-0000', // 【仮】電話番号
-  fax: '03-0000-0001', // 【仮】FAX（不要なら空文字にすると非表示）
   email: 'info@lekas-group.com',
-  hours: '平日 9:00〜18:00（土日祝休み）', // 【仮】受付時間
-  capital: '', // 【仮】資本金（空文字なら非表示）
+  hours: '平日 9:00〜18:00（土日祝休み）',
 
   businessSummary:
     '法人向けOA機器・ネットワークセキュリティ機器（UTM・セキュリティスイッチ等）の販売・導入支援',
