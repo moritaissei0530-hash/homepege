@@ -6,16 +6,26 @@ import { company, news } from '../data/site';
 import { services } from '../data/services';
 import ServiceVisual from '../components/ServiceVisual';
 
+/* 写真（すべて Unsplash License・無料）
+ * reason1: Vitaly Gariev https://unsplash.com/photos/_4tpElFQemQ
+ * reason2: Jordan Harrison https://unsplash.com/photos/40XgDxBfYXM
+ * reason3: BaljkanN4 https://unsplash.com/photos/wnpf3Q5pkXA */
 const reasons = [
   {
+    image: '/images/reasons/reason1.jpg',
+    alt: 'お客様と打ち合わせをしながら機器構成を検討する様子',
     title: '現場の規模・業務内容に合わせた「過不足のない」機器選定',
     text: 'オーバースペックな高額機器を押し売りすることは一切ありません。社員数、拠点の広さ、現在お使いのネットワーク環境を丁寧にヒアリングし、UTM（統合脅威管理）やセキュリティスイッチ、複合機などから、御社の事業規模と予算に本当に見合う機器だけをご提案します。',
   },
   {
+    image: '/images/reasons/reason2.jpg',
+    alt: 'LANケーブルが接続されたネットワーク機器のパッチパネル',
     title: '導入から初期設定・社内ネットワーク構築までワンストップ対応',
     text: '機器を納品して終わりではありません。ルーターやUTMの初期設定、既存回線との切り替え作業、社内PC・複合機との接続設定まで、現場の業務を止めない段取りで一貫してサポートいたします。専任の情報システム担当者がいない企業様も安心してお任せください。',
   },
   {
+    image: '/images/reasons/reason3.jpg',
+    alt: 'ヘッドセットを付けてお客様からの問い合わせに対応するサポートスタッフ',
     title: '導入後のトラブル対応や運用見直しも迅速サポート',
     text: '「ネットが急に遅くなった」「新しい社員のPCを繋ぎたい」「セキュリティの警告が出た」といった導入後の疑問やトラブルにもスピーディに対応します。事業拡大に伴う人員増や拠点追加の際も、機器の増設からネットワークの再設計まで継続的に伴走します。',
   },
@@ -133,7 +143,7 @@ const flow = [
       <ol class="reason">
         {reasons.map((r, i) => (
           <li class="reason__item fade">
-            <div class="ph reason__img">IMAGE</div>
+            <img class="reason__img" src={r.image} alt={r.alt} width="1200" height="800" loading="lazy" decoding="async" />
             <div class="reason__body">
               <p class="reason__no font-en">Reason {String(i + 1).padStart(2, '0')}</p>
               <h3 class="reason__title"><span class="marker">{r.title}</span></h3>
@@ -230,11 +240,11 @@ const flow = [
   }
   .kv__bg {
     position: absolute; inset: 0;
-    /* 写真：Marc Wieland / Unsplash（Unsplash License・無料）https://unsplash.com/photos/PK-XFfQgDGw */
+    /* 写真：Ryusei Machida / Unsplash（Unsplash License・無料）https://unsplash.com/photos/QIKlaMOwdwE */
     /* 左（文字側）を濃いネイビー → 右は透明にして、窓の外のビル群を見せる */
     background:
       linear-gradient(90deg, rgba(2, 6, 23, .8) 0%, rgba(15, 23, 42, .6) 45%, rgba(15, 23, 42, 0) 85%),
-      url('/images/hero.jpg') center 62% / cover no-repeat,
+      url('/images/hero.jpg') center 55% / cover no-repeat,
       linear-gradient(135deg, #3b5487, #1a2440);
     animation: kvZoom 10s ease-out forwards;
   }
@@ -310,7 +320,11 @@ const flow = [
   .reason { margin: 0; padding: 0; list-style: none; display: grid; gap: 80px; }
   .reason__item { display: flex; align-items: center; gap: 6%; }
   .reason__item:nth-child(even) { flex-direction: row-reverse; }
-  .reason__img { flex: 0 0 47%; }
+  .reason__img {
+    flex: 0 0 47%; width: 47%; height: auto;
+    aspect-ratio: 3 / 2; object-fit: cover;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, .12);
+  }
   .reason__no { margin: 0 0 8px; color: var(--color-primary); font-size: 1.8rem; }
   .reason__title { font-size: 2.6rem; line-height: 1.6; margin-bottom: 24px; }
   @media (max-width: 767px) {
