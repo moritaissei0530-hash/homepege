@@ -4,3 +4,6 @@ dist/
 .env
 .env.*
 !.env.example
+
+# 元画像（変換前の素材）
+_素材/

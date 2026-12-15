@@ -3,7 +3,7 @@
  *
  * ■ 写真への切り替え方
  *   public/images/services/ に「サービスID.拡張子」の写真を置くだけで、自動で写真表示に切り替わります。
- *   例）public/images/services/utm.jpg
+ *   例）public/images/services/utm.jpg（ファイル名がIDと違う場合は下の IMAGE_NAMES に追加）
  *   対応する拡張子：jpg / jpeg / png / webp / avif（この順で探します）
  *   ※ 開発サーバーではページを再読み込みすると反映。本番はビルドし直すと反映されます。
  *
@@ -41,13 +41,19 @@ const VISUALS: Record<string, { icon: LucideIcon; label: string }> = {
 };
 const FALLBACK = { icon: Wrench, label: 'IT SOLUTION' };
 
+/** サービスIDと写真のファイル名が違うときの対応表（例：oa → mfp.jpg） */
+const IMAGE_NAMES: Record<string, string> = {
+  oa: 'mfp',
+};
+
 const IMAGE_DIR = path.join(process.cwd(), 'public', 'images', 'services');
 const EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp', 'avif'];
 
 /** public/images/services/{id}.{ext} があればそのURLを返す（ビルド時に判定） */
 function findImage(id: string): string | null {
+  const name = IMAGE_NAMES[id] ?? id;
   for (const ext of EXTENSIONS) {
-    if (fs.existsSync(path.join(IMAGE_DIR, `${id}.${ext}`))) return `/images/services/${id}.${ext}`;
+    if (fs.existsSync(path.join(IMAGE_DIR, `${name}.${ext}`))) return `/images/services/${name}.${ext}`;
   }
   return null;
 }

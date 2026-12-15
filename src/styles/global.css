@@ -171,8 +171,15 @@ ul { margin: 0; padding: 0; list-style: none; }
 .svc-visual__img {
   position: absolute; inset: 0; z-index: 1;
   width: 100%; height: 100%;
-  object-fit: cover;
+  /* 製品写真（白背景）を切らずに全体を見せる */
+  object-fit: contain;
+  padding: 5% 7%;
+  background: #fff;
+  /* 白背景の製品写真がページに溶けないよう、うっすら枠線 */
+  box-shadow: inset 0 0 0 1px #e5e7eb;
+  transition: transform .4s ease;
 }
+:is(.service, .svc):hover .svc-visual__img { transform: scale(1.03); }
 .svc-visual__art {
   position: absolute; inset: 0;
   display: grid; place-items: center;
